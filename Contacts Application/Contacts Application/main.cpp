@@ -1,9 +1,9 @@
-#include <iostream>
-#include <string>
-#include <algorithm>
-#include"ContactsBook.h"
+#include"ContactsMenu.h"
+
 
 
 int main()
 {
+    ContactsMenu menu;
+    menu.run();
 }

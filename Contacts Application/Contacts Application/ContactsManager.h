@@ -5,20 +5,21 @@
 #include <optional>
 #include "Contact.h"
 
-class ContactsBook
+class ContactsManager
 {
     std::vector<Contact> saved_contacts;
 
     public:
 
-    enum class DisplayBy 
+    enum class SortingType 
     {
         FirstName = 1,
-        LastName
+        LastName,
+        INVALID = -1
     };
 
-    std::optional<Contact> addContactFromUserInput();
-    void displayContacts(DisplayBy userChoice);
+    void addContactFromUserInput();
+    void displayContacts(SortingType userChoice);
 
 };
 

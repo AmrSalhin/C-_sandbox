@@ -125,11 +125,15 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Contact.h" />
-    <ClInclude Include="ContactsBook.h" />
+    <ClInclude Include="ContactsManager.h" />
+    <ClInclude Include="ContactsMenu.h" />
+    <ClInclude Include="HelperFunctions.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Contact.cpp" />
-    <ClCompile Include="ContactsBook.cpp" />
+    <ClCompile Include="ContactsManager.cpp" />
+    <ClCompile Include="ContactsMenu.cpp" />
+    <ClCompile Include="HelperFunctions.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
