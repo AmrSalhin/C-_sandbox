@@ -7,19 +7,21 @@
 
 class ContactsManager
 {
-    std::vector<Contact> saved_contacts;
-
     public:
-
     enum class SortingType 
     {
         FirstName = 1,
         LastName,
         INVALID = -1
     };
-
+    
     void addContactFromUserInput();
     void displayContacts(SortingType userChoice);
-
+    void displayCompanyContacts(const std::string& companyName);
+    void displayContactsFirstNameAndPrimaryNumber();
+    
+    private:
+    std::vector<Contact> saved_contacts;
+    void sortContacts(std::vector<Contact>& input,SortingType userChoice);
 };
 

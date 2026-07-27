@@ -53,6 +53,7 @@ void ContactsMenu::display_all_contacts_handler(void)
 void ContactsMenu::run(void)
 {
     std::string userInput;
+    std::string company; 
     bool exit = false;
     while (!exit)
     {
@@ -91,11 +92,13 @@ void ContactsMenu::run(void)
             break;
 
         case MenuOption::DISPLAY_FIRST_NAME_AND_PRIMARY_PHONE:
-            std::cout << "DISPLAY_FIRST_NAME_AND_PRIMARY_PHONE" << std::endl;
+            contactBook.displayContactsFirstNameAndPrimaryNumber();
             break;
 
         case MenuOption::DISPLAY_COMPANY_CONTACTS:
-            std::cout << "DISPLAY_COMPANY_CONTACTS" << std::endl;
+            std::cout << "Enter Company Name: ";
+            std::getline(std::cin, company);
+            contactBook.displayCompanyContacts(company);
             break;
 
         case MenuOption::DISPLAY_GROUP_CONTACTS:

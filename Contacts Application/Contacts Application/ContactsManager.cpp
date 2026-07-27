@@ -27,6 +27,36 @@ static std::optional<std::string> askForInputOrCancel(const std::string& fieldNa
         return input;
 }
 
+void ContactsManager::sortContacts(std::vector<Contact>& input, SortingType userChoice)
+{
+    std::sort(input.begin(), input.end(), [userChoice](Contact& a, Contact& b)
+    {
+        switch (userChoice)
+        {
+        case SortingType::FirstName:
+            
+            if (equalsIgnoreCase(a.first_name, b.first_name))
+            {
+                return compareIgnoreCase(a.last_name, b.last_name);
+            }
+            return compareIgnoreCase(a.first_name, b.first_name);
+            break;
+
+        case SortingType::LastName:
+            if (equalsIgnoreCase(a.last_name, b.last_name))
+            {
+                return compareIgnoreCase(a.first_name, b.first_name);
+            }
+            return compareIgnoreCase(a.last_name, b.last_name);
+            break;
+
+        default:
+            return false;
+            break;
+        }
+    });
+}
+
 void ContactsManager::addContactFromUserInput()
 {
 
@@ -119,36 +149,64 @@ void ContactsManager::addContactFromUserInput()
 
 void ContactsManager::displayContacts(SortingType userChoice)
 {
-
-    std::sort(saved_contacts.begin(), saved_contacts.end(), [userChoice](Contact& a, Contact& b)
-    {
-        switch (userChoice)
-        {
-        case SortingType::FirstName:
-            
-            if (a.first_name == b.first_name)
-            {
-                return compareIgnoreCase(a.last_name, b.last_name);
-            }
-            return compareIgnoreCase(a.first_name, b.first_name);
-            break;
-
-        case SortingType::LastName:
-            if (a.last_name == b.last_name)
-            {
-                return compareIgnoreCase(a.first_name, b.first_name);
-            }
-            return compareIgnoreCase(a.last_name, b.last_name);
-            break;
-
-        default:
-            return false;
-            break;
-        }
-    });
+    sortContacts(saved_contacts ,userChoice);
     for (const auto contact : saved_contacts)
     {
         contact.print();
     }
     
+}
+
+void ContactsManager::displayCompanyContacts(const std::string& companyName)
+{
+    if (companyName.empty())
+    {
+        std::cout << "Error: Company name cannot be empty.\n";
+        return;
+    }
+    std::string cleanedCompanyName = trim(companyName);
+    bool found = false;
+    std::vector<Contact> result;
+
+    std::cout << "\n========================================\n";
+    std::cout << " Contacts at: " << cleanedCompanyName << "\n";
+    std::cout << "========================================\n";
+    for (const auto& contact : saved_contacts)
+    {
+        // Skip contacts with no company listed
+        if (contact.company.empty()) {
+            continue;
+        }
+
+        // Case-insensitive comparison
+        if (equalsIgnoreCase(contact.company, cleanedCompanyName))
+        {
+            
+            result.push_back(contact);
+            found = true;
+        }
+    }
+
+    if (!found) 
+    {
+        std::cout << "No contacts found working at \"" << cleanedCompanyName << "\".\n";
+    }
+    else
+    {
+        sortContacts(result ,SortingType::FirstName);
+        for (const auto contact : result)
+        {
+            contact.print();
+        }
+    }
+}
+
+void ContactsManager::displayContactsFirstNameAndPrimaryNumber()
+{
+    sortContacts(saved_contacts ,SortingType::FirstName);
+    for (const auto contact : saved_contacts)
+    {
+        std::cout << " First Name:     " << contact.first_name <<"\n";
+        std::cout << " Primary Phone:  " << contact.primary_phone_number << "\n";
+    }
 }
