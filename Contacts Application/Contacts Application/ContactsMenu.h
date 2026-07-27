@@ -5,6 +5,8 @@ class ContactsMenu
     ContactsManager contactBook;
 
     void display_all_contacts_handler(void);
+    void searchContactHandler(void);
+    void displayByGroupHanlder(void);
 
     public:
     void run(void);

@@ -1,5 +1,7 @@
 #include <iostream>
 #include <optional>
+#include <map>
+#include<iomanip>
 #include "ContactsManager.h"
 #include "HelperFunctions.h"
 
@@ -201,6 +203,31 @@ void ContactsManager::displayCompanyContacts(const std::string& companyName)
     }
 }
 
+void ContactsManager::displayGroupContacts(const Group& group)
+{
+    bool foundAny = false;
+    int matchCount = 0;
+
+    std::cout << "\n========================================\n";
+    std::cout << " Contacts in Group: " << Contact::groupToString(group) << "\n";
+    std::cout << "========================================\n";
+
+    for (const auto& contact : saved_contacts) {
+        if (contact.group == group) {
+            contact.print(); // Uses your existing Contact::print() method
+            foundAny = true;
+            matchCount++;
+        }
+    }
+
+    if (!foundAny) {
+        std::cout << "No contacts found in group \"" 
+                  << Contact::groupToString(group) << "\".\n";
+    } else {
+        std::cout << "\nTotal found: " << matchCount << " contact(s).\n";
+    }
+}
+
 void ContactsManager::displayContactsFirstNameAndPrimaryNumber()
 {
     sortContacts(saved_contacts ,SortingType::FirstName);
@@ -209,4 +236,68 @@ void ContactsManager::displayContactsFirstNameAndPrimaryNumber()
         std::cout << " First Name:     " << contact.first_name <<"\n";
         std::cout << " Primary Phone:  " << contact.primary_phone_number << "\n";
     }
+}
+
+void ContactsManager::filterByName(std::string name)
+{
+    bool found = false;
+    sortContacts(saved_contacts ,SortingType::FirstName);
+    for (const auto contact : saved_contacts)
+    {
+        if (equalsIgnoreCase(contact.first_name, name) || equalsIgnoreCase(contact.last_name, name))
+        {
+            contact.print();
+            found = true;
+        }
+        
+    }
+    
+    if (!found)
+    {
+        std::cout << "No contacts found with this name \"" << "\n";
+    }
+    
+}
+
+void ContactsManager::displayCountsByCompanyAndGroup() const 
+{
+    if (saved_contacts.empty()) {
+        std::cout << "\nNo contacts available in the book.\n";
+        return;
+    }
+
+    std::map<std::string, int> companyCounts;
+    std::map<Group, int> groupCounts;
+
+    // Tally counts in a single pass
+    for (const auto& contact : saved_contacts) {
+        // Group tally
+        groupCounts[contact.group]++;
+
+        // Company tally (if non-empty)
+        if (!contact.company.empty()) {
+            companyCounts[toLower(contact.company)]++;
+        } else {
+            companyCounts["[No Company]"]++;
+        }
+    }
+
+    // --- 1. Display Counts by Group ---
+    std::cout << "\n========================================\n";
+    std::cout << "          CONTACT COUNTS BY GROUP       \n";
+    std::cout << "========================================\n";
+    for (const auto& [group, count] : groupCounts) {
+        std::cout << " " << std::left << std::setw(20) 
+                  << Contact::groupToString(group) << ": " << count << "\n";
+    }
+
+    // --- 2. Display Counts by Company ---
+    std::cout << "\n========================================\n";
+    std::cout << "         CONTACT COUNTS BY COMPANY      \n";
+    std::cout << "========================================\n";
+    for (const auto& [companyName, count] : companyCounts) {
+        std::cout << " " << std::left << std::setw(20) 
+                  << companyName << ": " << count << "\n";
+    }
+    std::cout << "========================================\n";
 }

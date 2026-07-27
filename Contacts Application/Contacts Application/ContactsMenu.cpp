@@ -50,10 +50,46 @@ void ContactsMenu::display_all_contacts_handler(void)
     }
 }
 
+void ContactsMenu::searchContactHandler(void)
+{
+    std::string name;
+    std::cout << "Enter Name: ";
+    std::getline(std::cin, name);
+    contactBook.filterByName(name);
+}
+
+void ContactsMenu::displayByGroupHanlder(void)
+{
+    std::cout << "\nSelect Group to Display:\n"
+              << "1. Friends\n"
+              << "2. Family\n"
+              << "3. Coworker\n"
+              << "4. Acquaintance\n"
+              << "Choice: ";
+
+    std::string input;
+    std::getline(std::cin, input);
+
+    // Reuse your generic parseMenuInput template!
+    Group selectedGroup = parseMenuInput<Group>(input, {
+        {"1", Group::Friends},
+        {"2", Group::Family},
+        {"3", Group::Coworker},
+        {"4", Group::Acquaintance}
+    }, Group::INVALID);
+
+    if (selectedGroup == Group::INVALID) {
+        std::cout << "Invalid group selection!\n";
+    } else {
+        contactBook.displayGroupContacts(selectedGroup);
+    }
+}
+
 void ContactsMenu::run(void)
 {
     std::string userInput;
     std::string company; 
+    MenuOption userChoice;
     bool exit = false;
     while (!exit)
     {
@@ -69,9 +105,7 @@ void ContactsMenu::run(void)
                   << "===============================\n"
                   << "Enter choice: ";
         std::getline(std::cin, userInput);
-
-
-        switch (parseMenuInput(userInput, {
+        userChoice = parseMenuInput(userInput, {
     {"0", MenuOption::EXIT},
     {"1", MenuOption::ADD_CONTACT},
     {"2", MenuOption::DISPLAY_ALL_CONTACTS},
@@ -80,7 +114,9 @@ void ContactsMenu::run(void)
     {"5", MenuOption::DISPLAY_GROUP_CONTACTS},
     {"6", MenuOption::SEARCH_CONTACT},
     {"7", MenuOption::DISPLAY_COUNTS_OF_CONTACTS_IN_GROUP_COMPANY}
-    }, MenuOption::INVALID))
+    }, MenuOption::INVALID);
+
+        switch (userChoice)
         {
         case MenuOption::ADD_CONTACT:
             contactBook.addContactFromUserInput();
@@ -102,15 +138,15 @@ void ContactsMenu::run(void)
             break;
 
         case MenuOption::DISPLAY_GROUP_CONTACTS:
-            std::cout << "DISPLAY_GROUP_CONTACTS" << std::endl;
+            displayByGroupHanlder();
             break;
 
         case MenuOption::SEARCH_CONTACT:
-            std::cout << "SEARCH_CONTACT" << std::endl;
+            searchContactHandler();
             break;
 
         case MenuOption::DISPLAY_COUNTS_OF_CONTACTS_IN_GROUP_COMPANY:
-            std::cout << "DISPLAY_COUNTS_OF_CONTACTS_IN_GROUP_COMPANY" << std::endl;
+            contactBook.displayCountsByCompanyAndGroup();
             break;
         case MenuOption::EXIT:
             std::cout << "Exit GoodBye.";

@@ -18,7 +18,10 @@ class ContactsManager
     void addContactFromUserInput();
     void displayContacts(SortingType userChoice);
     void displayCompanyContacts(const std::string& companyName);
+    void displayGroupContacts(const Group& group);
     void displayContactsFirstNameAndPrimaryNumber();
+    void filterByName(std::string name);
+    void displayCountsByCompanyAndGroup() const;
     
     private:
     std::vector<Contact> saved_contacts;

@@ -2,7 +2,7 @@
 #include<string>
 #include<iostream>
 
-enum class Group : char{Friends = 1, Family, Coworker, Acquaintance};
+enum class Group : char{Friends = 1, Family, Coworker, Acquaintance, INVALID};
 
 struct Contact
 {
